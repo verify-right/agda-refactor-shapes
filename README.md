@@ -9,6 +9,14 @@ for them in other Agda libraries. The library depends on agda-stdlib alone.
 | `Shape.Action` | monoid action, equivariant map | commuting and inverse actions, composition |
 | `Shape.Galois` | Galois connection | unit, counit, monotonicity, closure operator, joins |
 | `Shape.Quotient` | factorization through a quotient | fusion |
+| `Shape.Fold` | monoid, homomorphism, fold, list homomorphism | fusion, `foldMap`, concatenation, `map`, permutation |
+| `Shape.Sum` | sum over a finite index: addition, scaling, exchange, splitting | the sum of zeros |
+| `Shape.Pointwise` | maps of functions that preserve pointwise relations, addition, scaling | none |
+| `Shape.Functor` | functor, contravariant functor, bifunctor, profunctor, functor of three arguments | squares, inverses, the maps of one argument and their commutation |
+| `Shape.Natural` | natural transformation, Yoneda | composition, the Yoneda lemma in both variances |
+| `Shape.Monad` | applicative functor, monad | `map` with `⊛` and `>>=` |
+| `Shape.Lens` | lens | setting twice, composition of updates |
+| `Shape.Tambara` | Tambara module | naturality of an optic |
 
 ## Add a shape
 
@@ -19,11 +27,16 @@ for them in other Agda libraries. The library depends on agda-stdlib alone.
 3. The name of a relation decides what it matches: `≈` an equality; `≤` or `⊑`
    any relation except an equality; `~` any relation.
 4. Use separate operation parameters (`lift`, `lift′`) where an operation occurs at two types.
-5. Check the file and run `../aegle/tools/aegle-local add src/Shape/NAME.agda`.
+5. Put the characteristic law last. It is enough to report the shape; otherwise two laws are needed.
+   Congruences do not count.
+6. Check the file and run `../aegle/tools/aegle-local add src/Shape/NAME.agda`.
+
+Type arguments are ignored. An argument of function type in a law matches only functions.
 
 ## Search
 
-    ../aegle/tools/find-shapes --shape IsExtension
+    ../aegle/tools/find-shapes                     # all shapes
+    ../aegle/tools/find-shapes --by-hand MODULE    # one module
 
 `BY HAND` lists lemmas proved by induction that a derived law might replace.
 Agda must check each replacement.

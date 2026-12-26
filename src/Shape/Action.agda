@@ -45,3 +45,12 @@ module _ {G : Set g} {X : Set x} {Y : Set y} {Z : Set z} {_≈_ : Y → Y → Se
   equivariant-∘ : (∀ {u v w} → u ≈′ v → v ≈′ w → u ≈′ w) → (∀ {u v} → u ≈ v → ψ u ≈′ ψ v) →
     ∀ a u → ψ (φ (act a u)) ≈′ act″ a (ψ (φ u))
   equivariant-∘ trans cong a u = trans (cong (IsEquivariant.equivariant P a u)) (IsEquivariant.equivariant Q a (φ u))
+
+-- The Yoneda lemma for an action: a map from the monoid acting on itself is
+-- determined by its value at ε. For the regular action this is Cayley's theorem.
+module _ {G : Set g} {X : Set x} {_~_ : G → G → Set s} {_≈_ : X → X → Set r} {_∙_ : G → G → G} {ε : G}
+    {act : G → X → X} {φ : G → X} (E : IsEquivalence _≈_) (P : IsEquivariant _≈_ _∙_ act φ) where
+  open IsEquivalence E
+
+  yoneda-action : (∀ {a b} → a ~ b → φ a ≈ φ b) → (∀ a → (a ∙ ε) ~ a) → ∀ a → φ a ≈ act a (φ ε)
+  yoneda-action φ-cong identityʳ a = trans (sym (φ-cong (identityʳ a))) (IsEquivariant.equivariant P a ε)
