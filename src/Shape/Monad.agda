@@ -3,7 +3,9 @@
 -- Applicative functors and monads, with the functor laws derived from each.
 -- References: C. McBride, R. Paterson, Applicative programming with effects,
 -- 2008, https://doi.org/10.1017/S0956796807006326; E. Moggi, Notions of
--- computation and monads, 1991, https://doi.org/10.1016/0890-5401(91)90052-4
+-- computation and monads, 1991, https://doi.org/10.1016/0890-5401(91)90052-4;
+-- T. Altenkirch, J. Chapman, T. Uustalu, Monads need not be endofunctors,
+-- 2015, https://doi.org/10.2168/LMCS-11(1:3)2015
 module Shape.Monad where
 
 open import Level using (Level; _⊔_; suc)
@@ -54,3 +56,36 @@ module _ {F : Set a → Set f} {_≈_ : ∀ {A} → F A → F A → Set r} {pure
 
   >>=-after-map : ∀ {A B C} (g : B → F C) (h : A → B) (x : F A) → ((x >>= λ u → pure (h u)) >>= g) ≈ (x >>= λ u → g (h u))
   >>=-after-map g h x = E.trans (>>=-assoc x _ _) (>>=-cong E.refl (λ u → >>=-identityˡ (h u) g))
+
+-- A monad relative to J: `pure` and `>>=` take values of J n, not of arbitrary
+-- types. Example: polynomials in n variables, with J = Fin, `pure` = variable
+-- and `>>=` = substitution. A monad is the case J = id.
+record IsRelativeMonad {o j} {O : Set o} {J : O → Set j} {T : O → Set f} (_≈_ : ∀ {n} → T n → T n → Set r)
+    (pure : ∀ {n} → J n → T n) (_>>=_ : ∀ {n m} → T n → (J n → T m) → T m) : Set (o ⊔ j ⊔ f ⊔ r) where
+  field
+    isEquivalence : ∀ {n} → IsEquivalence (_≈_ {n})
+    >>=-cong      : ∀ {n m} {x y : T n} {g h : J n → T m} → x ≈ y → (∀ u → g u ≈ h u) → (x >>= g) ≈ (y >>= h)
+    >>=-identityˡ : ∀ {n m} (u : J n) (g : J n → T m) → (pure u >>= g) ≈ g u
+    >>=-identityʳ : ∀ {n} (x : T n) → (x >>= pure) ≈ x
+    >>=-assoc     : ∀ {n m k} (x : T n) (g : J n → T m) (h : J m → T k) → ((x >>= g) >>= h) ≈ (x >>= λ u → g u >>= h)
+
+module _ {o j} {O : Set o} {J : O → Set j} {T : O → Set f} {_≈_ : ∀ {n} → T n → T n → Set r}
+    {pure : ∀ {n} → J n → T n} {_>>=_ : ∀ {n m} → T n → (J n → T m) → T m}
+    (M : IsRelativeMonad {J = J} {T = T} _≈_ pure _>>=_) where
+  open IsRelativeMonad M
+  private module E {n} = IsEquivalence (isEquivalence {n})
+
+  -- Renaming, x >>= λ u → pure (h u), is a functor on the maps J n → J m.
+  rename-∘ : ∀ {n m k} (g : J m → J k) (h : J n → J m) (x : T n) →
+    (x >>= λ u → pure (g (h u))) ≈ ((x >>= λ u → pure (h u)) >>= λ v → pure (g v))
+  rename-∘ g h x = E.sym (E.trans (>>=-assoc x _ _) (>>=-cong E.refl (λ u → >>=-identityˡ (h u) _)))
+
+  >>=-after-rename : ∀ {n m k} (g : J m → T k) (h : J n → J m) (x : T n) →
+    ((x >>= λ u → pure (h u)) >>= g) ≈ (x >>= λ u → g (h u))
+  >>=-after-rename g h x = E.trans (>>=-assoc x _ _) (>>=-cong E.refl (λ u → >>=-identityˡ (h u) g))
+
+-- Every monad is a relative monad.
+relative : {F : Set a → Set f} {_≈_ : ∀ {A} → F A → F A → Set r} {pure : ∀ {A} → A → F A}
+  {_>>=_ : ∀ {A B : Set a} → F A → (A → F B) → F B} → IsMonad {F = F} _≈_ pure _>>=_ →
+  IsRelativeMonad {J = λ A → A} {T = F} _≈_ pure _>>=_
+relative M = record { IsMonad M }
