@@ -1,0 +1,4 @@
+name: agda-refactor-shapes
+include: src
+depend: standard-library-2.4
+flags: --safe --without-K
