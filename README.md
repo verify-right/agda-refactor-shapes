@@ -15,6 +15,7 @@ for them in other Agda libraries. The library depends on agda-stdlib alone.
 | `Shape.Functor` | functor, contravariant functor, bifunctor, profunctor, functor of three arguments | squares, inverses, the maps of one argument and their commutation |
 | `Shape.Natural` | natural transformation, Yoneda | composition, the Yoneda lemma in both variances |
 | `Shape.Monad` | applicative functor, monad, relative monad | `map` with `⊛` and `>>=`; renaming of variables |
+| `Shape.Elimination` | dependent elimination and induction with their computation rules | uniqueness, fusion, composition of two eliminations |
 | `Shape.Lens` | lens | setting twice, composition of updates |
 | `Shape.Tambara` | Tambara module | naturality of an optic |
 
