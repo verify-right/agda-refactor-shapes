@@ -15,6 +15,7 @@ for them in other Agda libraries. The library depends on agda-stdlib alone.
 | `Shape.Sum` | sum over a finite index: addition, scaling, exchange, splitting | the sum of zeros |
 | `Shape.Pointwise` | maps of functions that preserve pointwise relations, addition, scaling | none |
 | `Shape.Functor` | functor, contravariant functor, bifunctor, profunctor, functor of three arguments | squares, inverses, the maps of one argument and their commutation |
+| `Shape.WildMagic` | the common form of functors, monads, applicative functors and actions: `run` respects identity and composition, both given as relations | inverse maps, commuting squares |
 | `Shape.Natural` | natural transformation, Yoneda | composition, the Yoneda lemma in both variances |
 | `Shape.Monad` | applicative functor, monad, relative monad | `map` with `⊛` and `>>=`; renaming of variables |
 | `Shape.Elimination` | dependent elimination and induction with their computation rules | uniqueness, fusion, composition of two eliminations |
