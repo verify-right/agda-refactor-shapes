@@ -24,6 +24,8 @@ for them in other Agda libraries. The library depends on agda-stdlib alone.
 | `Shape.Lens` | lens | setting twice, composition of updates |
 | `Shape.Tambara` | Tambara module, for objects of any type | naturality of an optic |
 | `Shape.Tensor` | tensor product on a category, up to renaming of objects | splitting f ⊗ g into two steps, inverses, the Tambara module g ↦ id ⊗ g |
+| `Shape.Monoidal` | maps that respect a product up to a relation: homomorphisms for =, (op)lax monoidal functors between ordered monoids for ≤ | products of lists, powers, composition, pointwise product |
+| `Shape.Elements` | category of elements of a presheaf (Grothendieck construction) | the category laws, the map of arrows given by a natural transformation |
 
 ## Add a shape
 
