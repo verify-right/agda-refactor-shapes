@@ -39,6 +39,10 @@ module _ {X : Set x} {F : Set f} {M : Set m} {_≈_ : M → M → Set r} {η : X
   agree : ∀ {φ ψ} → Hom φ → Hom ψ → (∀ a → φ (η a) ≈ ψ (η a)) → ∀ u → φ u ≈ ψ u
   agree Hφ Hψ p u = trans (unique Hφ p u) (sym (unique Hψ (λ _ → refl) u))
 
+  -- A structure-preserving map is the extension of its values on the generators.
+  determined : ∀ {φ} → Hom φ → ∀ u → φ u ≈ lift (λ a → φ (η a)) u
+  determined Hφ = unique Hφ (λ _ → refl)
+
 -- A map φ after an extension is the extension of φ ∘ g.
 module _ {X : Set x} {F : Set f} {M : Set m} {N : Set n} {_≈_ : M → M → Set r} {_≈′_ : N → N → Set s}
     {η : X → F} {lift : (X → M) → F → M} {lift′ : (X → N) → F → N} {Hom : (F → M) → Set h} {Hom′ : (F → N) → Set k}
