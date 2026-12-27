@@ -20,7 +20,8 @@ for them in other Agda libraries. The library depends on agda-stdlib alone.
 | `Shape.Monad` | applicative functor, monad, relative monad | `map` with `⊛` and `>>=`; renaming of variables |
 | `Shape.Elimination` | dependent elimination and induction with their computation rules | uniqueness, fusion, composition of two eliminations |
 | `Shape.Lens` | lens | setting twice, composition of updates |
-| `Shape.Tambara` | Tambara module | naturality of an optic |
+| `Shape.Tambara` | Tambara module, for objects of any type | naturality of an optic |
+| `Shape.Tensor` | tensor product on a category, up to renaming of objects | splitting f ⊗ g into two steps, inverses, the Tambara module g ↦ id ⊗ g |
 
 ## Add a shape
 
