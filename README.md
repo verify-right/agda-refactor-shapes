@@ -9,7 +9,7 @@ for them in other Agda libraries. The library depends on agda-stdlib alone.
 | `Shape.Extension`, `IsGenerating` and `IsExpansion` | uniqueness alone: maps with a given property (linear, multilinear) are determined by the generators | with existence, the full universal property (`extension`, `extension′`) |
 | `Shape.Separate` | functions of n variables that are extensions in each variable (multilinear maps) | uniqueness, congruence, fixing some variables, closure under operations, existence |
 | `Shape.Action` | monoid action, equivariant map | commuting and inverse actions, composition |
-| `Shape.Galois` | Galois connection | unit, counit, monotonicity, closure operator, joins |
+| `Shape.Galois` | Galois connection | unit, counit, monotonicity, closure operator, joins, closing in stages (`closure-∨`) |
 | `Shape.Quotient` | factorization through a quotient | fusion |
 | `Shape.Fold` | monoid, homomorphism, fold, list homomorphism | fusion, `foldMap`, concatenation, `map`, permutation |
 | `Shape.Sum` | sum over a finite index: addition, scaling, exchange, splitting | the sum of zeros |

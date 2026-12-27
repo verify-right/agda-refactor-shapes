@@ -6,10 +6,18 @@
 -- 2nd edition, 2002, chapter 7.
 module Shape.Galois where
 
+open import Data.Product.Base using (_×_; _,_)
 open import Level using (Level; _⊔_)
 
 private variable
   p q r s : Level
+
+-- s is a least upper bound of x and y.
+record IsJoin {P : Set p} (_≤_ : P → P → Set r) (x y s : P) : Set (p ⊔ r) where
+  field
+    left  : x ≤ s
+    right : y ≤ s
+    least : ∀ {z} → x ≤ z → y ≤ z → s ≤ z
 
 record IsGalois {P : Set p} {Q : Set q} (_≤_ : P → P → Set r) (_⊑_ : Q → Q → Set s)
     (lower : P → Q) (upper : Q → P) : Set (p ⊔ q ⊔ r ⊔ s) where
@@ -47,6 +55,19 @@ module _ {P : Set p} {Q : Set q} {_≤_ : P → P → Set r} {_⊑_ : Q → Q �
   closure-least : ∀ {u v} → u ≤ upper (lower v) → upper (lower u) ≤ upper (lower v)
   closure-least p = upper-mono (transpose⁻ p)
 
-  -- lower preserves upper bounds that are least.
-  lower-∨ : ∀ {u v w} → (∀ {z} → u ≤ z → v ≤ z → w ≤ z) → ∀ {z} → lower u ⊑ z → lower v ⊑ z → lower w ⊑ z
-  lower-∨ least p q = transpose⁻ (least (transpose p) (transpose q))
+  -- lower preserves joins.
+  lower-∨ : ∀ {u v w} → IsJoin _≤_ u v w → IsJoin _⊑_ (lower u) (lower v) (lower w)
+  lower-∨ J = record
+    { left = lower-mono (IsJoin.left J) ; right = lower-mono (IsJoin.right J)
+    ; least = λ p q → transpose⁻ (IsJoin.least J (transpose p) (transpose q)) }
+
+  -- If s is a join of u and v, and t a join of the closure of u and v, then s
+  -- and t have the same closure: u may be closed before v is added.
+  closure-∨ : ∀ {u v s t} → IsJoin _≤_ u v s → IsJoin _≤_ (upper (lower u)) v t →
+    upper (lower s) ≤ upper (lower t) × upper (lower t) ≤ upper (lower s)
+  closure-∨ {u} {v} {s} J K =
+    closure-mono (J.least (≤-trans (unit u) K.left) K.right) ,
+    closure-least (K.least (closure-mono J.left) (≤-trans J.right (unit s)))
+    where
+    module J = IsJoin J
+    module K = IsJoin K
