@@ -6,6 +6,7 @@ for them in other Agda libraries. The library depends on agda-stdlib alone.
 | Module | Shape | Derived laws |
 |---|---|---|
 | `Shape.Extension` | extension along generators (free object, `foldMap`, evaluation) | congruence, agreement on generators, fusion, identity, associativity, map fusion |
+| `Shape.Extension`, `IsGenerating` and `IsExpansion` | uniqueness alone: maps with a given property (linear, multilinear) are determined by the generators | with existence, the full universal property (`extension`, `extension′`) |
 | `Shape.Separate` | functions of n variables that are extensions in each variable (multilinear maps) | uniqueness, congruence, fixing some variables, closure under operations, existence |
 | `Shape.Action` | monoid action, equivariant map | commuting and inverse actions, composition |
 | `Shape.Galois` | Galois connection | unit, counit, monotonicity, closure operator, joins |

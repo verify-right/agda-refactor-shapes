@@ -74,3 +74,38 @@ module _ {X : Set x} {F : Set f} {Y : Set n} {G : Set p} {M : Set m} {_≈_ : G 
   lift-map : ∀ g → (∀ {a b} → a ≈ b → lift g a ≈′ lift g b) → (ρ : X → Y) → Hom₂ (λ u → lift g (bind (λ a → η′ (ρ a)) u)) →
     ∀ u → lift g (bind (λ a → η′ (ρ a)) u) ≈′ lift′ (λ a → g (ρ a)) u
   lift-map g cong ρ H u = IsExtension.trans E′ (lift-bind g cong _ H u) (lift-cong E′ (λ a → IsExtension.lift-η E g (ρ a)) u)
+
+------------------------------------------------------------------------
+-- Uniqueness without existence
+
+-- The generators determine every structure-preserving map: η is epic for these
+-- maps. Hom is the hypothesis of the theorem, such as linear, multilinear or additive.
+record IsGenerating {X : Set x} {F : Set f} {M : Set m} (_≈_ : M → M → Set r) (η : X → F) (Hom : (F → M) → Set h) :
+    Set (x ⊔ f ⊔ m ⊔ r ⊔ h) where
+  field equal-on : ∀ {φ ψ} → Hom φ → Hom ψ → (∀ a → φ (η a) ≈ ψ (η a)) → ∀ u → φ u ≈ ψ u
+
+-- The same as a formula: φ u is computed from the values of φ on the generators.
+record IsExpansion {X : Set x} {F : Set f} {M : Set m} (_≈_ : M → M → Set r) (η : X → F) (lift : (X → M) → F → M)
+    (Hom : (F → M) → Set h) : Set (x ⊔ f ⊔ m ⊔ r ⊔ h) where
+  field expand : ∀ {φ} → Hom φ → ∀ u → φ u ≈ lift (λ a → φ (η a)) u
+
+module _ {X : Set x} {F : Set f} {M : Set m} {_≈_ : M → M → Set r} {η : X → F} {lift : (X → M) → F → M}
+    {Hom : (F → M) → Set h} where
+
+  generating : IsExtension _≈_ η lift Hom → IsGenerating _≈_ η Hom
+  generating E = record { equal-on = agree E }
+
+  expansion : IsExtension _≈_ η lift Hom → IsExpansion _≈_ η lift Hom
+  expansion E = record { expand = determined E }
+
+  module _ (equivalence : IsEquivalence _≈_) (lift-hom : ∀ g → Hom (lift g)) (lift-η : ∀ g a → lift g (η a) ≈ g a) where
+    open IsEquivalence equivalence
+
+    -- Uniqueness and existence together are the universal property.
+    extension : IsGenerating _≈_ η Hom → IsExtension _≈_ η lift Hom
+    extension G = record { isEquivalence = equivalence ; lift-hom = lift-hom ; lift-η = lift-η
+      ; unique = λ Hφ e → IsGenerating.equal-on G Hφ (lift-hom _) (λ a → trans (e a) (sym (lift-η _ a))) }
+
+    extension′ : (∀ {g g′} → (∀ a → g a ≈ g′ a) → ∀ u → lift g u ≈ lift g′ u) → IsExpansion _≈_ η lift Hom → IsExtension _≈_ η lift Hom
+    extension′ lift-cong G = record { isEquivalence = equivalence ; lift-hom = lift-hom ; lift-η = lift-η
+      ; unique = λ Hφ e u → trans (IsExpansion.expand G Hφ u) (lift-cong e u) }
