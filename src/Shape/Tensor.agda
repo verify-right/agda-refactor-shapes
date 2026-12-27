@@ -60,6 +60,10 @@ module _ {Obj : Set o} {Hom : Obj → Obj → Set h} {_⊗₀_ : Obj → Obj →
   split′ : ∀ {a b c d} (f : Hom a b) (g : Hom c d) → (f ⊗ g) ≈ ((id ⊗ g) ⨾ (f ⊗ id))
   split′ f g = E.sym (E.trans (⊗-⨾ id g f id) (⊗-cong (⨾-identityˡ f) (⨾-identityʳ g)))
 
+  -- Arrows on separate factors commute.
+  exchange : ∀ {a b c d} (f : Hom a b) (g : Hom c d) → ((f ⊗ id) ⨾ (id ⊗ g)) ≈ ((id ⊗ g) ⨾ (f ⊗ id))
+  exchange f g = E.trans (E.sym (split f g)) (split′ f g)
+
   ⊗-inverse : ∀ {a b c d} (f : Hom a b) (f′ : Hom b a) (g : Hom c d) (g′ : Hom d c) →
     (f ⨾ f′) ≈ id → (g ⨾ g′) ≈ id → ((f ⊗ g) ⨾ (f′ ⊗ g′)) ≈ id
   ⊗-inverse f f′ g g′ p q = E.trans (⊗-⨾ f g f′ g′) (E.trans (⊗-cong p q) ⊗-id)
@@ -70,7 +74,7 @@ module _ {Obj : Set o} {Hom : Obj → Obj → Set h} {_⊗₀_ : Obj → Obj →
   tensor-strength = record
     { strength-cong      = ⊗-cong E.refl
     ; strength-dinatural = λ l p → E.trans (⨾-identityˡ _) (E.trans
-        (E.trans (E.sym (split′ l p)) (split l p))
+        (E.sym (exchange l p))
         (⨾-cong E.refl (E.sym (⨾-identityʳ _))))
     ; strength-natural   = λ f g p → E.sym (E.trans (⨾-cong E.refl (⊗-⨾ id p id g))
         (E.trans (⊗-⨾ id f _ _) (⊗-cong (E.trans (⨾-identityˡ _) (⨾-identityˡ _)) E.refl)))
