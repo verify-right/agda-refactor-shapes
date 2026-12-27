@@ -13,6 +13,7 @@ for them in other Agda libraries. The library depends on agda-stdlib alone.
 | `Shape.Quotient` | factorization through a quotient | fusion |
 | `Shape.Fold` | monoid, homomorphism, fold, list homomorphism | fusion, `foldMap`, concatenation, `map`, permutation |
 | `Shape.Sum` | sum over a finite index: addition, scaling, exchange, splitting | the sum of zeros |
+| `Shape.Fibre` | sums over the fibres of a map (left Kan extension on finite sets; with products and powers, the right one), indicators of equality | uniqueness, identity, composition |
 | `Shape.Pointwise` | maps of functions that preserve pointwise relations, addition, scaling | none |
 | `Shape.Functor` | functor, contravariant functor, bifunctor, profunctor, functor of three arguments | squares, inverses, the maps of one argument and their commutation |
 | `Shape.Joint` | two maps on separate parameters, each a functor, that commute | the joint functor and its uniqueness, any order, three parameters, composition on both sides |
