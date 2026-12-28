@@ -26,6 +26,7 @@ for them in other Agda libraries. The library depends on agda-stdlib alone.
 | `Shape.Tensor` | tensor product on a category, up to renaming of objects | splitting f ⊗ g into two steps, inverses, the Tambara module g ↦ id ⊗ g |
 | `Shape.Monoidal` | maps that respect a product up to a relation: homomorphisms for =, (op)lax monoidal functors between ordered monoids for ≤ | products of lists, powers, composition, pointwise product |
 | `Shape.Elements` | category of elements of a presheaf (Grothendieck construction) | the category laws, the map of arrows given by a natural transformation |
+| `Shape.ElementsProduct` | elements of two presheaves | pairs of arrows; the map of two arrows given by an operation with two arguments that commutes with the actions |
 
 ## Add a shape
 
